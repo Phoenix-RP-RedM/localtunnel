@@ -49,10 +49,15 @@ const { argv } = yargs
   .option('print-requests', {
     describe: 'Print basic request info',
   })
+  .option('keep-alive', {
+    describe: 'Keep tunnel connections alive for reuse (experimental)',
+    default: false,
+  })
   .require('port')
   .boolean('local-https')
   .boolean('allow-invalid-cert')
   .boolean('print-requests')
+  .boolean('keep-alive')
   .help('help', 'Show this help and exit')
   .version(version);
 
@@ -73,6 +78,7 @@ if (typeof argv.port !== 'number') {
     local_key: argv.localKey,
     local_ca: argv.localCa,
     allow_invalid_cert: argv.allowInvalidCert,
+    keep_alive: argv.keepAlive,
   }).catch(err => {
     throw err;
   });
